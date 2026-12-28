@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandeep Gupta — Public Archive & Portfolio</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f6f8fa;
+      --bg-hover: #f3f4f6;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --text-muted: #656d76;
+      --accent: #0969da;
+      --accent-bg: #ddf4ff;
+      --badge-bg: #eff1f3;
+      --shadow: 0 8px 24px rgba(140, 149, 159, 0.2);
+    }
+    [data-theme="dark"] {
+      --bg: #0d1117;
+      --bg-subtle: #161b22;
+      --bg-hover: #21262d;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent-bg: rgba(56, 139, 253, 0.15);
+      --badge-bg: #21262d;
+      --shadow: 0 8px 24px rgba(1, 4, 9, 0.6);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand h1 { font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .brand p { font-size: 12px; color: var(--text-muted); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, .btn {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button:hover { background: var(--bg-hover); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn-primary:hover { opacity: 0.9; background: var(--accent); }
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: calc(100vh - 73px);
+    }
+    aside {
+      border-right: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 16px 12px;
+    }
+    .sidebar-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0 8px 8px;
+      letter-spacing: 0.04em;
+    }
+    .folder-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .folder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text);
+    }
+    .folder-item:hover { background: var(--bg-hover); }
+    .folder-item.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .folder-count {
+      font-size: 11px;
+      background: var(--badge-bg);
+      color: var(--text-muted);
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+    .profile-card {
+      margin-top: 20px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      font-size: 12px;
+    }
+    .profile-card h3 { font-size: 13px; margin-bottom: 6px; }
+    .profile-card p { color: var(--text-muted); margin-bottom: 6px; word-break: break-word; }
+    .profile-card a { color: var(--accent); text-decoration: none; }
+    .profile-card a:hover { text-decoration: underline; }
+    main { padding: 20px 24px; overflow-x: auto; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .breadcrumb { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .breadcrumb span { color: var(--text-muted); font-weight: 400; }
+    .search-input {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      width: 260px;
+      max-width: 100%;
+    }
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    thead { background: var(--bg-subtle); border-bottom: 1px solid var(--border); }
+    th {
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    th:hover { color: var(--text); }
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-hover); }
+    td { padding: 10px 14px; vertical-align: top; }
+    .title-cell { font-weight: 500; color: var(--text); }
+    .sub-text { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: var(--badge-bg);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .doc-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .doc-link:hover { text-decoration: underline; }
+    .empty { padding: 36px; text-align: center; color: var(--text-muted); }
+    /* Modal / Drawer */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-header h2 { font-size: 16px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    pre.json-out {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 12px;
+      overflow-x: auto;
+      max-height: 180px;
+      margin-top: 10px;
+    }
+    @media (max-width: 768px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { border-right: none; border-bottom: 1px solid var(--border); }
+      .folder-list { flex-direction: row; flex-wrap: wrap; }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>📁 Sandeep Gupta</h1>
+    <p>Integrated PhD Scholar (Biology), IISER Pune · Public Portfolio &amp; Data Archive</p>
+  </div>
+  <div class="header-actions">
+    <button id="themeBtn" title="Toggle Dark/Light Mode">🌙 Dark Mode</button>
+    <button class="btn-primary" id="openAddBtn">+ Add Entry (JSON)</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="sidebar-title">Folders</div>
+    <ul class="folder-list" id="folderList"></ul>
+
+    <div class="profile-card">
+      <h3>Contact</h3>
+      <p>IISER Pune, Dr. Homi Bhabha Road, Pashan, Pune - 411008</p>
+      <p><a href="mailto:sandeepsanrekh@gmail.com">sandeepsanrekh@gmail.com</a></p>
+      <p><a href="mailto:sandeep.gupta@students.iiserpune.ac.in">sandeep.gupta@students.iiserpune.ac.in</a></p>
+      <p>+91 8052846913</p>
+    </div>
+  </aside>
+
+  <main>
+    <div class="toolbar">
+      <div class="breadcrumb" id="breadcrumb">All Files</div>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search titles, orgs, roles, dates..." />
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="title">Title / Entry ↕</th>
+            <th data-sort="category">Folder ↕</th>
+            <th data-sort="org">Organization / Venue ↕</th>
+            <th data-sort="date">Date / Duration ↕</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- Detail Viewer Modal -->
+<div class="overlay" id="detailOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 id="detailTitle"></h2>
+        <div class="sub-text" id="detailMeta"></div>
+      </div>
+      <button onclick="closeModal('detailOverlay')">✕</button>
+    </div>
+    <p id="detailDesc" style="white-space: pre-wrap; margin-bottom: 14px;"></p>
+    <div id="detailLinkWrap"></div>
+  </div>
+</div>
+
+<!-- Add Entry / JSON Generator Modal -->
+<div class="overlay" id="addOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Add New Entry (Generate JSON)</h2>
+      <button onclick="closeModal('addOverlay')">✕</button>
+    </div>
+    <form id="addForm">
+      <div class="field">
+        <label>Folder / Category</label>
+        <select id="inCat">
+          <option>Education</option>
+          <option>Research &amp; Projects</option>
+          <option>Awards &amp; Achievements</option>
+          <option>Leadership &amp; Volunteering</option>
+          <option>Conferences &amp; Events</option>
+          <option>Skills &amp; Languages</option>
+        </select>
+      </div>
+      <div class="field"><label>Title / Role</label><input id="inTitle" required placeholder="e.g., Poster Presentation at XYZ" /></div>
+      <div class="field"><label>Organization / Venue</label><input id="inOrg" required placeholder="e.g., IISER Pune" /></div>
+      <div class="field"><label>Date / Duration</label><input id="inDate" required placeholder="e.g., 2026-12" /></div>
+      <div class="field"><label>Description</label><textarea id="inDesc" placeholder="Details, score, responsibilities..."></textarea></div>
+      <div class="field"><label>Certificate / Document Link (optional)</label><input id="inLink" placeholder="https://drive.google.com/..." /></div>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="submit" class="btn-primary">Preview &amp; Generate JSON</button>
+        <button type="button" id="copyJsonBtn">Copy Updated Array</button>
+      </div>
+    </form>
+    <pre class="json-out" id="jsonOut" style="display:none;"></pre>
+  </div>
+</div>
+
+<script>
+const INITIAL_DATA = [
+  // Education
+  { category: "Education", title: "Integrated PhD in Biology", org: "IISER Pune, Maharashtra", date: "2026 – Present", desc: "Pursuing Integrated PhD in Biology at the Indian Institute of Science Education & Research (IISER) Pune.", link: "" },
+  { category: "Education", title: "B.Sc. (Hons. with Research) Biomedical Science (Minor: Zoology)", org: "Acharya Narendra Dev College, University of Delhi", date: "2022 – 2026", desc: "Cumulative GPA: 7.864 / 10.", link: "" },
+  { category: "Education", title: "Senior Secondary (Class XII, PCB)", org: "Masood Akhtar Inter College, Ambedkar Nagar (UP Board)", date: "2020 – 2022", desc: "Marks: 85% (Within top 1% in UP Board).", link: "" },
+  { category: "Education", title: "Secondary (Class X)", org: "Shaheed Smarak Balika Inter College, Azamgarh (UP Board)", date: "2018 – 2020", desc: "Marks: 87.17%.", link: "" },
+
+  // Research & Projects
+  { category: "Research & Projects", title: "4th Year Dissertation: Multiplexed RT-LAMP Assay", org: "Dept. of Biomedical Science, ANDC", date: "2025 – 2026", desc: "Differential Detection of Dengue Virus and Chikungunya Virus Using a Multiplexed RT-LAMP Assay under the supervision of Dr. Deepshikha.", link: "" },
+  { category: "Research & Projects", title: "Review: Role of AI in Virus Research", org: "Dept. of Biomedical Science, ANDC", date: "2025", desc: "Comprehensive review on the Role of Artificial Intelligence in Virus Research under Dr. Deepshikha.", link: "" },
+  { category: "Research & Projects", title: "ELITE Summer Research Project 2024", org: "ANDC / MMMH & MAX Multi-Speciality Centre", date: "2024-06 – 2024-08", desc: "Assessing the Impact of COVID-19 and Its Vaccination on the Reactivation of Varicella Zoster Virus under Dr. Ritu Khosla and Dr. Archna Pandey. Fellowship of ₹2,000.", link: "" },
+  { category: "Research & Projects", title: "Thalassemia & Cancer Screening Lab Volunteer", org: "Dept. of Biomedical Science, ANDC", date: "2023 – 2025", desc: "Volunteered in multiple Thalassemia Screening Camps under Prof. Sunita Jetly.", link: "" },
+
+  // Awards & Achievements
+  { category: "Awards & Achievements", title: "2nd Position — Poster Presentation (EQINOX 2026)", org: "Maitreyi College, University of Delhi", date: "2026-04-10", desc: "6th Annual International Conference.", link: "" },
+  { category: "Awards & Achievements", title: "Qualified — CUET (PG) 2026 (Zoology & Life Sciences)", org: "National Testing Agency (NTA)", date: "2026", desc: "Qualified postgraduate entrance examination.", link: "" },
+  { category: "Awards & Achievements", title: "AIR 1283 — GATE XL 2026", org: "IIT Guwahati", date: "2026", desc: "Qualified GATE Life Sciences (XL) 2026.", link: "" },
+  { category: "Awards & Achievements", title: "Within Top 123 — TIFR JGEEBILS 2026", org: "TIFR Mumbai", date: "2026", desc: "Ranked within top 123 candidates.", link: "" },
+  { category: "Awards & Achievements", title: "Volunteer of the Year Award (2024–25)", org: "NSS @ ANDC", date: "2026-01-23", desc: "Awarded for various activities organized by National Service Scheme, ANDC.", link: "" },
+  { category: "Awards & Achievements", title: "Top Campus Coordinator Award — Mimamsa 2026 Prelims", org: "Team Mimamsa, IISER Pune", date: "2026-01-18", desc: "National Level Annual Science Competition.", link: "" },
+  { category: "Awards & Achievements", title: "Distinguished Poster Award — Shodh Udaan", org: "Acharya Narendra Dev College, DU", date: "2025-10-07", desc: "National Level Science Exhibition of UG Research.", link: "" },
+  { category: "Awards & Achievements", title: "2nd Runner Up — Presentation Hackathon", org: "NIPGR, CODATA India, NII & #semanticClimate", date: "2025-06-10", desc: "Part of The Research AI Summit 2025.", link: "" },
+  { category: "Awards & Achievements", title: "Best Oral Presentation Award — ISCB 2025", org: "Acharya Narendra Dev College, DU", date: "2025-02-07", desc: "International Symposium on Ciliate Biology and Interdisciplinary Research.", link: "" },
+  { category: "Awards & Achievements", title: "Top Campus Coordinator Award — Mimamsa 2025 Prelims", org: "Team Mimamsa, IISER Pune", date: "2025-01-19", desc: "National Level Annual Science Competition.", link: "" },
+  { category: "Awards & Achievements", title: "Best Exhibitor Award (₹11,000 collective cash prize)", org: "University of Delhi", date: "2024-10-04", desc: "Skill, Start-Up & Entrepreneurship Expo and India Mushroom Days 2024.", link: "" },
+  { category: "Awards & Achievements", title: "1st Position — Hindi Grammar Quiz", org: "Hindi Parishad, ANDC", date: "2024-09-14", desc: "Winner of Hindi Grammar Quiz Competition.", link: "" },
+  { category: "Awards & Achievements", title: "1st Position — Hindi Quiz Competition", org: "Hindi Parishad & UBA, ANDC", date: "2023-09-22", desc: "Jointly organized competition.", link: "" },
+  { category: "Awards & Achievements", title: "2nd Position — Rangoli Making (₹500 prize)", org: "Tark: Debating Society, ANDC", date: "2023-01-09", desc: "2nd place winner.", link: "" },
+
+  // Leadership & Volunteering
+  { category: "Leadership & Volunteering", title: "Publicity Coordinator (2026–27) / Campus Coordinator (2025–26)", org: "Mimamsa, IISER Pune", date: "2024 – 2027", desc: "National Level Science Competition annually organized by students of IISER Pune.", link: "" },
+  { category: "Leadership & Volunteering", title: "Campus Ambassador — Pravega XII", org: "IISc Bangalore", date: "2025 – 2026", desc: "Annual sci-tech-cultural fest of IISc Bangalore.", link: "" },
+  { category: "Leadership & Volunteering", title: "Editor-in-Chief (Hindi) — BioMeR '26 & Vice-President", org: "Cathexis (Biomedical Science Society, ANDC)", date: "2023 – 2026", desc: "Also coordinated Science Samrat quiz competition (2025) and worked in Sponsorship Team.", link: "" },
+  { category: "Leadership & Volunteering", title: "Student Convenor (President) & Founding Member", org: "Hindi Parishad @ ANDC", date: "2023 – 2025", desc: "Founding member who helped establish the Hindi Society at ANDC.", link: "" },
+  { category: "Leadership & Volunteering", title: "Vice-President & Head of Projects", org: "Paritantra: The Eco Club @ ANDC", date: "2023 – 2025", desc: "Environmental awareness society of ANDC.", link: "" },
+  { category: "Leadership & Volunteering", title: "Head of Project Vasundhara & Volunteer", org: "National Service Scheme (NSS) @ ANDC", date: "2023 – 2025", desc: "Ministry of Sports and Youth Affairs flagship program.", link: "" },
+  { category: "Leadership & Volunteering", title: "Project Head & Volunteer", org: "Unnat Bharat Abhiyan (UBA) @ ANDC", date: "2022 – 2025", desc: "Ministry of Education flagship program.", link: "" },
+  { category: "Leadership & Volunteering", title: "Editor-in-Chief (Hindi) — INSIGHT Magazine", org: "Acharya Narendra Dev College", date: "2022 – 2025", desc: "Annual College Magazine of ANDC.", link: "" },
+  { category: "Leadership & Volunteering", title: "Volunteer — Republic Day Celebration 2025 & Beating Retreat", org: "Ministry of Defence / Delhi Police", date: "2025-01-26", desc: "Kartavya Path, India Gate & Vijay Chowk, New Delhi.", link: "" },
+  { category: "Leadership & Volunteering", title: "Volunteer — 78th Independence Day Ceremony 2024", org: "Ministry of Defence, GoI", date: "2024-08-01 – 15", desc: "Gyanpath, Red Fort, New Delhi.", link: "" },
+
+  // Conferences & Events
+  { category: "Conferences & Events", title: "Hands-on Workshop on Model Organisms in Biomedical Research", org: "Dept. of Biomedical Science, ANDC", date: "2026-04-17", desc: "One-day workshop.", link: "" },
+  { category: "Conferences & Events", title: "India Pharma 2026", org: "FICCI Federation House, New Delhi", date: "2026-04-13", desc: "Organized by Ministry of Pharmaceuticals, IPA, and FICCI.", link: "" },
+  { category: "Conferences & Events", title: "TNQ Distinguished Lectures in Life Sciences (14th Ed.)", org: "AIIMS Delhi", date: "2026-01-09", desc: "Lecture by Dr. Bonnie Bassler.", link: "" },
+  { category: "Conferences & Events", title: "Shodh Udaan: UG Research Exhibition", org: "ANDC, University of Delhi", date: "2025-10-07", desc: "Presented two research works; won Distinguished Poster Award.", link: "" },
+  { category: "Conferences & Events", title: "Short Film: 'The Chemical Conspiracy' (AIFSS 2025)", org: "NFSU / Vigyan Bhawan, New Delhi", date: "2025-04-13", desc: "Produced and Directed a forensic science short film under Symposium on Film Forensics.", link: "https://youtu.be/jQ5paN2z5ZA" },
+  { category: "Conferences & Events", title: "Global Bio-India 2024 & 2023", org: "BIRAC / DBT at Bharat Mandapam", date: "2023 – 2024", desc: "Attended national biotechnology expos.", link: "" },
+  { category: "Conferences & Events", title: "TNQ Distinguished Lectures (Dr. David Julius)", org: "AIIMS Delhi", date: "2024-01-19", desc: "Lecture titled 'How We Sense Pain' by Nobel Laureate Dr. David Julius.", link: "" },
+
+  // Skills & Languages
+  { category: "Skills & Languages", title: "Communication & Public Speaking", org: "Hindi (Native) · English (Fluent)", date: "Core Skill", desc: "Strong verbal and written communication, anchoring, student outreach, and simplifying complex science.", link: "" },
+  { category: "Skills & Languages", title: "Organizational & Leadership", org: "Event & Team Management", date: "Core Skill", desc: "President, Vice-President, Student Convenor, Editor-in-Chief, and Project Head across academic and social platforms.", link: "" },
+  { category: "Skills & Languages", title: "Technical, Editorial & Digital", org: "R, Canva, MS Office", date: "Core Skill", desc: "Basic R programming for statistics, Canva, Microsoft Office (Word, Excel, PowerPoint), proofreading, and magazine editing.", link: "" }
+];
+
+let DATA = [...INITIAL_DATA];
+let currentFolder = "All";
+let sortCol = "date";
+let sortAsc = false;
+
+const folders = ["All", "Education", "Research & Projects", "Awards & Achievements", "Leadership & Volunteering", "Conferences & Events", "Skills & Languages"];
+
+function renderFolders() {
+  const ul = document.getElementById("folderList");
+  ul.innerHTML = folders.map(f => {
+    const count = f === "All" ? DATA.length : DATA.filter(d => d.category === f).length;
+    return `<li class="folder-item ${currentFolder === f ? 'active' : ''}" onclick="selectFolder('${f}')">
+      <span>${f === 'All' ? '🗂️' : '📁'} ${f}</span>
+      <span class="folder-count">${count}</span>
+    </li>`;
+  }).join("");
+}
+
+function selectFolder(f) {
+  currentFolder = f;
+  document.getElementById("breadcrumb").innerHTML = f === "All" ? "All Files" : `<span>All Files /</span> ${f}`;
+  renderFolders();
+  renderTable();
+}
+
+function renderTable()
