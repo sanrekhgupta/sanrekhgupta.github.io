@@ -63,7 +63,6 @@
       background: var(--bg);
       color: var(--text);
       cursor: pointer;
-      transition: background 0.15s;
     }
     button:hover { background: var(--bg-hover); }
     .btn-primary {
@@ -164,11 +163,7 @@
       white-space: nowrap;
     }
     th:hover { color: var(--text); }
-    tbody tr {
-      border-bottom: 1px solid var(--border);
-      cursor: pointer;
-      transition: background 0.1s;
-    }
+    tbody tr { border-bottom: 1px solid var(--border); cursor: pointer; }
     tbody tr:last-child { border-bottom: none; }
     tbody tr:hover { background: var(--bg-hover); }
     td { padding: 10px 14px; vertical-align: top; }
@@ -183,15 +178,9 @@
       color: var(--text-muted);
       white-space: nowrap;
     }
-    .doc-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 500;
-    }
+    .doc-link { color: var(--accent); text-decoration: none; font-size: 12px; font-weight: 500; }
     .doc-link:hover { text-decoration: underline; }
     .empty { padding: 36px; text-align: center; color: var(--text-muted); }
-    /* Modal / Drawer */
     .overlay {
       display: none;
       position: fixed;
@@ -259,12 +248,12 @@
 
 <header>
   <div class="brand">
-    <h1>📁 Sandeep Gupta</h1>
+    <h1>Sandeep Gupta</h1>
     <p>Integrated PhD Scholar (Biology), IISER Pune · Public Portfolio &amp; Data Archive</p>
   </div>
   <div class="header-actions">
-    <button id="themeBtn" title="Toggle Dark/Light Mode">🌙 Dark Mode</button>
-    <button class="btn-primary" id="openAddBtn">+ Add Entry (JSON)</button>
+    <button id="themeBtn" type="button">Dark Mode</button>
+    <button class="btn-primary" id="openAddBtn" type="button">+ Add Entry (JSON)</button>
   </div>
 </header>
 
@@ -292,10 +281,10 @@
       <table>
         <thead>
           <tr>
-            <th data-sort="title">Title / Entry ↕</th>
-            <th data-sort="category">Folder ↕</th>
-            <th data-sort="org">Organization / Venue ↕</th>
-            <th data-sort="date">Date / Duration ↕</th>
+            <th data-sort="title">Title / Entry</th>
+            <th data-sort="category">Folder</th>
+            <th data-sort="org">Organization / Venue</th>
+            <th data-sort="date">Date / Duration</th>
             <th>Link</th>
           </tr>
         </thead>
@@ -305,7 +294,6 @@
   </main>
 </div>
 
-<!-- Detail Viewer Modal -->
 <div class="overlay" id="detailOverlay">
   <div class="modal">
     <div class="modal-header">
@@ -313,30 +301,29 @@
         <h2 id="detailTitle"></h2>
         <div class="sub-text" id="detailMeta"></div>
       </div>
-      <button onclick="closeModal('detailOverlay')">✕</button>
+      <button type="button" onclick="closeModal('detailOverlay')">X</button>
     </div>
     <p id="detailDesc" style="white-space: pre-wrap; margin-bottom: 14px;"></p>
     <div id="detailLinkWrap"></div>
   </div>
 </div>
 
-<!-- Add Entry / JSON Generator Modal -->
 <div class="overlay" id="addOverlay">
   <div class="modal">
     <div class="modal-header">
       <h2>Add New Entry (Generate JSON)</h2>
-      <button onclick="closeModal('addOverlay')">✕</button>
+      <button type="button" onclick="closeModal('addOverlay')">X</button>
     </div>
     <form id="addForm">
       <div class="field">
         <label>Folder / Category</label>
         <select id="inCat">
-          <option>Education</option>
-          <option>Research &amp; Projects</option>
-          <option>Awards &amp; Achievements</option>
-          <option>Leadership &amp; Volunteering</option>
-          <option>Conferences &amp; Events</option>
-          <option>Skills &amp; Languages</option>
+          <option value="Education">Education</option>
+          <option value="Research & Projects">Research &amp; Projects</option>
+          <option value="Awards & Achievements">Awards &amp; Achievements</option>
+          <option value="Leadership & Volunteering">Leadership &amp; Volunteering</option>
+          <option value="Conferences & Events">Conferences &amp; Events</option>
+          <option value="Skills & Languages">Skills &amp; Languages</option>
         </select>
       </div>
       <div class="field"><label>Title / Role</label><input id="inTitle" required placeholder="e.g., Poster Presentation at XYZ" /></div>
@@ -355,57 +342,46 @@
 
 <script>
 const INITIAL_DATA = [
-  // Education
-  { category: "Education", title: "Integrated PhD in Biology", org: "IISER Pune, Maharashtra", date: "2026 – Present", desc: "Pursuing Integrated PhD in Biology at the Indian Institute of Science Education & Research (IISER) Pune.", link: "" },
-  { category: "Education", title: "B.Sc. (Hons. with Research) Biomedical Science (Minor: Zoology)", org: "Acharya Narendra Dev College, University of Delhi", date: "2022 – 2026", desc: "Cumulative GPA: 7.864 / 10.", link: "" },
-  { category: "Education", title: "Senior Secondary (Class XII, PCB)", org: "Masood Akhtar Inter College, Ambedkar Nagar (UP Board)", date: "2020 – 2022", desc: "Marks: 85% (Within top 1% in UP Board).", link: "" },
-  { category: "Education", title: "Secondary (Class X)", org: "Shaheed Smarak Balika Inter College, Azamgarh (UP Board)", date: "2018 – 2020", desc: "Marks: 87.17%.", link: "" },
-
-  // Research & Projects
-  { category: "Research & Projects", title: "4th Year Dissertation: Multiplexed RT-LAMP Assay", org: "Dept. of Biomedical Science, ANDC", date: "2025 – 2026", desc: "Differential Detection of Dengue Virus and Chikungunya Virus Using a Multiplexed RT-LAMP Assay under the supervision of Dr. Deepshikha.", link: "" },
+  { category: "Education", title: "Integrated PhD in Biology", org: "IISER Pune, Maharashtra", date: "2026 - Present", desc: "Pursuing Integrated PhD in Biology at the Indian Institute of Science Education & Research (IISER) Pune.", link: "" },
+  { category: "Education", title: "B.Sc. (Hons. with Research) Biomedical Science (Minor: Zoology)", org: "Acharya Narendra Dev College, University of Delhi", date: "2022 - 2026", desc: "Cumulative GPA: 7.864 / 10.", link: "" },
+  { category: "Education", title: "Senior Secondary (Class XII, PCB)", org: "Masood Akhtar Inter College, Ambedkar Nagar (UP Board)", date: "2020 - 2022", desc: "Marks: 85% (Within top 1% in UP Board).", link: "" },
+  { category: "Education", title: "Secondary (Class X)", org: "Shaheed Smarak Balika Inter College, Azamgarh (UP Board)", date: "2018 - 2020", desc: "Marks: 87.17%.", link: "" },
+  { category: "Research & Projects", title: "4th Year Dissertation: Multiplexed RT-LAMP Assay", org: "Dept. of Biomedical Science, ANDC", date: "2025 - 2026", desc: "Differential Detection of Dengue Virus and Chikungunya Virus Using a Multiplexed RT-LAMP Assay under Dr. Deepshikha.", link: "" },
   { category: "Research & Projects", title: "Review: Role of AI in Virus Research", org: "Dept. of Biomedical Science, ANDC", date: "2025", desc: "Comprehensive review on the Role of Artificial Intelligence in Virus Research under Dr. Deepshikha.", link: "" },
-  { category: "Research & Projects", title: "ELITE Summer Research Project 2024", org: "ANDC / MMMH & MAX Multi-Speciality Centre", date: "2024-06 – 2024-08", desc: "Assessing the Impact of COVID-19 and Its Vaccination on the Reactivation of Varicella Zoster Virus under Dr. Ritu Khosla and Dr. Archna Pandey. Fellowship of ₹2,000.", link: "" },
-  { category: "Research & Projects", title: "Thalassemia & Cancer Screening Lab Volunteer", org: "Dept. of Biomedical Science, ANDC", date: "2023 – 2025", desc: "Volunteered in multiple Thalassemia Screening Camps under Prof. Sunita Jetly.", link: "" },
-
-  // Awards & Achievements
-  { category: "Awards & Achievements", title: "2nd Position — Poster Presentation (EQINOX 2026)", org: "Maitreyi College, University of Delhi", date: "2026-04-10", desc: "6th Annual International Conference.", link: "" },
-  { category: "Awards & Achievements", title: "Qualified — CUET (PG) 2026 (Zoology & Life Sciences)", org: "National Testing Agency (NTA)", date: "2026", desc: "Qualified postgraduate entrance examination.", link: "" },
-  { category: "Awards & Achievements", title: "AIR 1283 — GATE XL 2026", org: "IIT Guwahati", date: "2026", desc: "Qualified GATE Life Sciences (XL) 2026.", link: "" },
-  { category: "Awards & Achievements", title: "Within Top 123 — TIFR JGEEBILS 2026", org: "TIFR Mumbai", date: "2026", desc: "Ranked within top 123 candidates.", link: "" },
-  { category: "Awards & Achievements", title: "Volunteer of the Year Award (2024–25)", org: "NSS @ ANDC", date: "2026-01-23", desc: "Awarded for various activities organized by National Service Scheme, ANDC.", link: "" },
-  { category: "Awards & Achievements", title: "Top Campus Coordinator Award — Mimamsa 2026 Prelims", org: "Team Mimamsa, IISER Pune", date: "2026-01-18", desc: "National Level Annual Science Competition.", link: "" },
-  { category: "Awards & Achievements", title: "Distinguished Poster Award — Shodh Udaan", org: "Acharya Narendra Dev College, DU", date: "2025-10-07", desc: "National Level Science Exhibition of UG Research.", link: "" },
-  { category: "Awards & Achievements", title: "2nd Runner Up — Presentation Hackathon", org: "NIPGR, CODATA India, NII & #semanticClimate", date: "2025-06-10", desc: "Part of The Research AI Summit 2025.", link: "" },
-  { category: "Awards & Achievements", title: "Best Oral Presentation Award — ISCB 2025", org: "Acharya Narendra Dev College, DU", date: "2025-02-07", desc: "International Symposium on Ciliate Biology and Interdisciplinary Research.", link: "" },
-  { category: "Awards & Achievements", title: "Top Campus Coordinator Award — Mimamsa 2025 Prelims", org: "Team Mimamsa, IISER Pune", date: "2025-01-19", desc: "National Level Annual Science Competition.", link: "" },
-  { category: "Awards & Achievements", title: "Best Exhibitor Award (₹11,000 collective cash prize)", org: "University of Delhi", date: "2024-10-04", desc: "Skill, Start-Up & Entrepreneurship Expo and India Mushroom Days 2024.", link: "" },
-  { category: "Awards & Achievements", title: "1st Position — Hindi Grammar Quiz", org: "Hindi Parishad, ANDC", date: "2024-09-14", desc: "Winner of Hindi Grammar Quiz Competition.", link: "" },
-  { category: "Awards & Achievements", title: "1st Position — Hindi Quiz Competition", org: "Hindi Parishad & UBA, ANDC", date: "2023-09-22", desc: "Jointly organized competition.", link: "" },
-  { category: "Awards & Achievements", title: "2nd Position — Rangoli Making (₹500 prize)", org: "Tark: Debating Society, ANDC", date: "2023-01-09", desc: "2nd place winner.", link: "" },
-
-  // Leadership & Volunteering
-  { category: "Leadership & Volunteering", title: "Publicity Coordinator (2026–27) / Campus Coordinator (2025–26)", org: "Mimamsa, IISER Pune", date: "2024 – 2027", desc: "National Level Science Competition annually organized by students of IISER Pune.", link: "" },
-  { category: "Leadership & Volunteering", title: "Campus Ambassador — Pravega XII", org: "IISc Bangalore", date: "2025 – 2026", desc: "Annual sci-tech-cultural fest of IISc Bangalore.", link: "" },
-  { category: "Leadership & Volunteering", title: "Editor-in-Chief (Hindi) — BioMeR '26 & Vice-President", org: "Cathexis (Biomedical Science Society, ANDC)", date: "2023 – 2026", desc: "Also coordinated Science Samrat quiz competition (2025) and worked in Sponsorship Team.", link: "" },
-  { category: "Leadership & Volunteering", title: "Student Convenor (President) & Founding Member", org: "Hindi Parishad @ ANDC", date: "2023 – 2025", desc: "Founding member who helped establish the Hindi Society at ANDC.", link: "" },
-  { category: "Leadership & Volunteering", title: "Vice-President & Head of Projects", org: "Paritantra: The Eco Club @ ANDC", date: "2023 – 2025", desc: "Environmental awareness society of ANDC.", link: "" },
-  { category: "Leadership & Volunteering", title: "Head of Project Vasundhara & Volunteer", org: "National Service Scheme (NSS) @ ANDC", date: "2023 – 2025", desc: "Ministry of Sports and Youth Affairs flagship program.", link: "" },
-  { category: "Leadership & Volunteering", title: "Project Head & Volunteer", org: "Unnat Bharat Abhiyan (UBA) @ ANDC", date: "2022 – 2025", desc: "Ministry of Education flagship program.", link: "" },
-  { category: "Leadership & Volunteering", title: "Editor-in-Chief (Hindi) — INSIGHT Magazine", org: "Acharya Narendra Dev College", date: "2022 – 2025", desc: "Annual College Magazine of ANDC.", link: "" },
-  { category: "Leadership & Volunteering", title: "Volunteer — Republic Day Celebration 2025 & Beating Retreat", org: "Ministry of Defence / Delhi Police", date: "2025-01-26", desc: "Kartavya Path, India Gate & Vijay Chowk, New Delhi.", link: "" },
-  { category: "Leadership & Volunteering", title: "Volunteer — 78th Independence Day Ceremony 2024", org: "Ministry of Defence, GoI", date: "2024-08-01 – 15", desc: "Gyanpath, Red Fort, New Delhi.", link: "" },
-
-  // Conferences & Events
+  { category: "Research & Projects", title: "ELITE Summer Research Project 2024", org: "ANDC / MMMH & MAX Multi-Speciality Centre", date: "2024-06 - 2024-08", desc: "Assessing the Impact of COVID-19 and Its Vaccination on the Reactivation of Varicella Zoster Virus under Dr. Ritu Khosla and Dr. Archna Pandey. Fellowship of Rs. 2,000.", link: "" },
+  { category: "Research & Projects", title: "Thalassemia & Cancer Screening Lab Volunteer", org: "Dept. of Biomedical Science, ANDC", date: "2023 - 2025", desc: "Volunteered in multiple Thalassemia Screening Camps under Prof. Sunita Jetly.", link: "" },
+  { category: "Awards & Achievements", title: "2nd Position - Poster Presentation (EQINOX 2026)", org: "Maitreyi College, University of Delhi", date: "2026-04-10", desc: "6th Annual International Conference.", link: "" },
+  { category: "Awards & Achievements", title: "Qualified - CUET (PG) 2026 (Zoology & Life Sciences)", org: "National Testing Agency (NTA)", date: "2026", desc: "Qualified postgraduate entrance examination.", link: "" },
+  { category: "Awards & Achievements", title: "AIR 1283 - GATE XL 2026", org: "IIT Guwahati", date: "2026", desc: "Qualified GATE Life Sciences (XL) 2026.", link: "" },
+  { category: "Awards & Achievements", title: "Within Top 123 - TIFR JGEEBILS 2026", org: "TIFR Mumbai", date: "2026", desc: "Ranked within top 123 candidates.", link: "" },
+  { category: "Awards & Achievements", title: "Volunteer of the Year Award (2024-25)", org: "NSS @ ANDC", date: "2026-01-23", desc: "Awarded for various activities organized by National Service Scheme, ANDC.", link: "" },
+  { category: "Awards & Achievements", title: "Top Campus Coordinator Award - Mimamsa 2026 Prelims", org: "Team Mimamsa, IISER Pune", date: "2026-01-18", desc: "National Level Annual Science Competition.", link: "" },
+  { category: "Awards & Achievements", title: "Distinguished Poster Award - Shodh Udaan", org: "Acharya Narendra Dev College, DU", date: "2025-10-07", desc: "National Level Science Exhibition of UG Research.", link: "" },
+  { category: "Awards & Achievements", title: "2nd Runner Up - Presentation Hackathon", org: "NIPGR, CODATA India, NII & #semanticClimate", date: "2025-06-10", desc: "Part of The Research AI Summit 2025.", link: "" },
+  { category: "Awards & Achievements", title: "Best Oral Presentation Award - ISCB 2025", org: "Acharya Narendra Dev College, DU", date: "2025-02-07", desc: "International Symposium on Ciliate Biology and Interdisciplinary Research.", link: "" },
+  { category: "Awards & Achievements", title: "Top Campus Coordinator Award - Mimamsa 2025 Prelims", org: "Team Mimamsa, IISER Pune", date: "2025-01-19", desc: "National Level Annual Science Competition.", link: "" },
+  { category: "Awards & Achievements", title: "Best Exhibitor Award (Rs. 11,000 collective cash prize)", org: "University of Delhi", date: "2024-10-04", desc: "Skill, Start-Up & Entrepreneurship Expo and India Mushroom Days 2024.", link: "" },
+  { category: "Awards & Achievements", title: "1st Position - Hindi Grammar Quiz", org: "Hindi Parishad, ANDC", date: "2024-09-14", desc: "Winner of Hindi Grammar Quiz Competition.", link: "" },
+  { category: "Awards & Achievements", title: "1st Position - Hindi Quiz Competition", org: "Hindi Parishad & UBA, ANDC", date: "2023-09-22", desc: "Jointly organized competition.", link: "" },
+  { category: "Awards & Achievements", title: "2nd Position - Rangoli Making (Rs. 500 prize)", org: "Tark: Debating Society, ANDC", date: "2023-01-09", desc: "2nd place winner.", link: "" },
+  { category: "Leadership & Volunteering", title: "Publicity Coordinator (2026-27) / Campus Coordinator (2025-26)", org: "Mimamsa, IISER Pune", date: "2024 - 2027", desc: "National Level Science Competition annually organized by students of IISER Pune.", link: "" },
+  { category: "Leadership & Volunteering", title: "Campus Ambassador - Pravega XII", org: "IISc Bangalore", date: "2025 - 2026", desc: "Annual sci-tech-cultural fest of IISc Bangalore.", link: "" },
+  { category: "Leadership & Volunteering", title: "Editor-in-Chief (Hindi) - BioMeR 26 & Vice-President", org: "Cathexis (Biomedical Science Society, ANDC)", date: "2023 - 2026", desc: "Also coordinated Science Samrat quiz competition (2025) and worked in Sponsorship Team.", link: "" },
+  { category: "Leadership & Volunteering", title: "Student Convenor (President) & Founding Member", org: "Hindi Parishad @ ANDC", date: "2023 - 2025", desc: "Founding member who helped establish the Hindi Society at ANDC.", link: "" },
+  { category: "Leadership & Volunteering", title: "Vice-President & Head of Projects", org: "Paritantra: The Eco Club @ ANDC", date: "2023 - 2025", desc: "Environmental awareness society of ANDC.", link: "" },
+  { category: "Leadership & Volunteering", title: "Head of Project Vasundhara & Volunteer", org: "National Service Scheme (NSS) @ ANDC", date: "2023 - 2025", desc: "Ministry of Sports and Youth Affairs flagship program.", link: "" },
+  { category: "Leadership & Volunteering", title: "Project Head & Volunteer", org: "Unnat Bharat Abhiyan (UBA) @ ANDC", date: "2022 - 2025", desc: "Ministry of Education flagship program.", link: "" },
+  { category: "Leadership & Volunteering", title: "Editor-in-Chief (Hindi) - INSIGHT Magazine", org: "Acharya Narendra Dev College", date: "2022 - 2025", desc: "Annual College Magazine of ANDC.", link: "" },
+  { category: "Leadership & Volunteering", title: "Volunteer - Republic Day Celebration 2025 & Beating Retreat", org: "Ministry of Defence / Delhi Police", date: "2025-01-26", desc: "Kartavya Path, India Gate & Vijay Chowk, New Delhi.", link: "" },
+  { category: "Leadership & Volunteering", title: "Volunteer - 78th Independence Day Ceremony 2024", org: "Ministry of Defence, GoI", date: "2024-08-01 - 15", desc: "Gyanpath, Red Fort, New Delhi.", link: "" },
   { category: "Conferences & Events", title: "Hands-on Workshop on Model Organisms in Biomedical Research", org: "Dept. of Biomedical Science, ANDC", date: "2026-04-17", desc: "One-day workshop.", link: "" },
   { category: "Conferences & Events", title: "India Pharma 2026", org: "FICCI Federation House, New Delhi", date: "2026-04-13", desc: "Organized by Ministry of Pharmaceuticals, IPA, and FICCI.", link: "" },
   { category: "Conferences & Events", title: "TNQ Distinguished Lectures in Life Sciences (14th Ed.)", org: "AIIMS Delhi", date: "2026-01-09", desc: "Lecture by Dr. Bonnie Bassler.", link: "" },
   { category: "Conferences & Events", title: "Shodh Udaan: UG Research Exhibition", org: "ANDC, University of Delhi", date: "2025-10-07", desc: "Presented two research works; won Distinguished Poster Award.", link: "" },
-  { category: "Conferences & Events", title: "Short Film: 'The Chemical Conspiracy' (AIFSS 2025)", org: "NFSU / Vigyan Bhawan, New Delhi", date: "2025-04-13", desc: "Produced and Directed a forensic science short film under Symposium on Film Forensics.", link: "https://youtu.be/jQ5paN2z5ZA" },
-  { category: "Conferences & Events", title: "Global Bio-India 2024 & 2023", org: "BIRAC / DBT at Bharat Mandapam", date: "2023 – 2024", desc: "Attended national biotechnology expos.", link: "" },
-  { category: "Conferences & Events", title: "TNQ Distinguished Lectures (Dr. David Julius)", org: "AIIMS Delhi", date: "2024-01-19", desc: "Lecture titled 'How We Sense Pain' by Nobel Laureate Dr. David Julius.", link: "" },
-
-  // Skills & Languages
-  { category: "Skills & Languages", title: "Communication & Public Speaking", org: "Hindi (Native) · English (Fluent)", date: "Core Skill", desc: "Strong verbal and written communication, anchoring, student outreach, and simplifying complex science.", link: "" },
+  { category: "Conferences & Events", title: "Short Film: The Chemical Conspiracy (AIFSS 2025)", org: "NFSU / Vigyan Bhawan, New Delhi", date: "2025-04-13", desc: "Produced and Directed a forensic science short film under Symposium on Film Forensics.", link: "https://youtu.be/jQ5paN2z5ZA" },
+  { category: "Conferences & Events", title: "Global Bio-India 2024 & 2023", org: "BIRAC / DBT at Bharat Mandapam", date: "2023 - 2024", desc: "Attended national biotechnology expos.", link: "" },
+  { category: "Conferences & Events", title: "TNQ Distinguished Lectures (Dr. David Julius)", org: "AIIMS Delhi", date: "2024-01-19", desc: "Lecture titled How We Sense Pain by Nobel Laureate Dr. David Julius.", link: "" },
+  { category: "Skills & Languages", title: "Communication & Public Speaking", org: "Hindi (Native) - English (Fluent)", date: "Core Skill", desc: "Strong verbal and written communication, anchoring, student outreach, and simplifying complex science.", link: "" },
   { category: "Skills & Languages", title: "Organizational & Leadership", org: "Event & Team Management", date: "Core Skill", desc: "President, Vice-President, Student Convenor, Editor-in-Chief, and Project Head across academic and social platforms.", link: "" },
   { category: "Skills & Languages", title: "Technical, Editorial & Digital", org: "R, Canva, MS Office", date: "Core Skill", desc: "Basic R programming for statistics, Canva, Microsoft Office (Word, Excel, PowerPoint), proofreading, and magazine editing.", link: "" }
 ];
@@ -415,24 +391,148 @@ let currentFolder = "All";
 let sortCol = "date";
 let sortAsc = false;
 
-const folders = ["All", "Education", "Research & Projects", "Awards & Achievements", "Leadership & Volunteering", "Conferences & Events", "Skills & Languages"];
+const folders = [
+  "All",
+  "Education",
+  "Research & Projects",
+  "Awards & Achievements",
+  "Leadership & Volunteering",
+  "Conferences & Events",
+  "Skills & Languages"
+];
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 function renderFolders() {
   const ul = document.getElementById("folderList");
-  ul.innerHTML = folders.map(f => {
-    const count = f === "All" ? DATA.length : DATA.filter(d => d.category === f).length;
-    return `<li class="folder-item ${currentFolder === f ? 'active' : ''}" onclick="selectFolder('${f}')">
-      <span>${f === 'All' ? '🗂️' : '📁'} ${f}</span>
-      <span class="folder-count">${count}</span>
-    </li>`;
+  ul.innerHTML = "";
+  folders.forEach(function(f) {
+    const count = f === "All" ? DATA.length : DATA.filter(function(d) { return d.category === f; }).length;
+    const li = document.createElement("li");
+    li.className = "folder-item" + (currentFolder === f ? " active" : "");
+    li.innerHTML = "<span>" + escapeHtml(f) + "</span><span class='folder-count'>" + count + "</span>";
+    li.addEventListener("click", function() {
+      currentFolder = f;
+      document.getElementById("breadcrumb").innerHTML = f === "All" ? "All Files" : "<span>All Files /</span> " + escapeHtml(f);
+      renderFolders();
+      renderTable();
+    });
+    ul.appendChild(li);
+  });
+}
+
+function renderTable() {
+  const q = document.getElementById("searchInput").value.toLowerCase().trim();
+  const rows = DATA.filter(function(d) {
+    const inFolder = currentFolder === "All" || d.category === currentFolder;
+    const match = !q || [d.title, d.org, d.category, d.date, d.desc].some(function(val) {
+      return (val || "").toLowerCase().indexOf(q) !== -1;
+    });
+    return inFolder && match;
+  });
+
+  rows.sort(function(a, b) {
+    const va = (a[sortCol] || "").toLowerCase();
+    const vb = (b[sortCol] || "").toLowerCase();
+    if (va < vb) return sortAsc ? -1 : 1;
+    if (va > vb) return sortAsc ? 1 : -1;
+    return 0;
+  });
+
+  const tbody = document.getElementById("tableBody");
+  if (!rows.length) {
+    tbody.innerHTML = "<tr><td colspan='5' class='empty'>No matching entries found.</td></tr>";
+    return;
+  }
+
+  tbody.innerHTML = rows.map(function(item) {
+    const idx = DATA.indexOf(item);
+    const shortDesc = item.desc ? escapeHtml(item.desc.slice(0, 90)) + (item.desc.length > 90 ? "..." : "") : "";
+    const linkHtml = item.link ? "<a class='doc-link' href='" + escapeHtml(item.link) + "' target='_blank' rel='noopener'>Open</a>" : "-";
+    return "<tr onclick='openDetail(" + idx + ")'>"
+      + "<td><div class='title-cell'>" + escapeHtml(item.title) + "</div>" + (shortDesc ? "<div class='sub-text'>" + shortDesc + "</div>" : "") + "</td>"
+      + "<td><span class='badge'>" + escapeHtml(item.category) + "</span></td>"
+      + "<td>" + escapeHtml(item.org) + "</td>"
+      + "<td style='white-space:nowrap;'>" + escapeHtml(item.date) + "</td>"
+      + "<td onclick='event.stopPropagation()'>" + linkHtml + "</td>"
+      + "</tr>";
   }).join("");
 }
 
-function selectFolder(f) {
-  currentFolder = f;
-  document.getElementById("breadcrumb").innerHTML = f === "All" ? "All Files" : `<span>All Files /</span> ${f}`;
-  renderFolders();
-  renderTable();
+function openDetail(idx) {
+  const item = DATA[idx];
+  document.getElementById("detailTitle").textContent = item.title;
+  document.getElementById("detailMeta").textContent = item.category + " | " + item.org + " | " + item.date;
+  document.getElementById("detailDesc").textContent = item.desc || "No additional notes.";
+  document.getElementById("detailLinkWrap").innerHTML = item.link
+    ? "<a class='btn btn-primary' style='text-decoration:none; display:inline-block;' href='" + escapeHtml(item.link) + "' target='_blank' rel='noopener'>Open Link / Document</a>"
+    : "";
+  document.getElementById("detailOverlay").classList.add("open");
 }
 
-function renderTable()
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+document.querySelectorAll("th[data-sort]").forEach(function(th) {
+  th.addEventListener("click", function() {
+    const col = th.getAttribute("data-sort");
+    if (sortCol === col) sortAsc = !sortAsc;
+    else { sortCol = col; sortAsc = true; }
+    renderTable();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input", renderTable);
+
+document.getElementById("themeBtn").addEventListener("click", function() {
+  const html = document.documentElement;
+  const dark = html.getAttribute("data-theme") === "dark";
+  html.setAttribute("data-theme", dark ? "light" : "dark");
+  document.getElementById("themeBtn").textContent = dark ? "Dark Mode" : "Light Mode";
+});
+
+document.getElementById("openAddBtn").addEventListener("click", function() {
+  document.getElementById("addOverlay").classList.add("open");
+});
+
+document.getElementById("addForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const entry = {
+    category: document.getElementById("inCat").value,
+    title: document.getElementById("inTitle").value.trim(),
+    org: document.getElementById("inOrg").value.trim(),
+    date: document.getElementById("inDate").value.trim(),
+    desc: document.getElementById("inDesc").value.trim(),
+    link: document.getElementById("inLink").value.trim()
+  };
+  DATA.unshift(entry);
+  renderFolders();
+  renderTable();
+  const out = document.getElementById("jsonOut");
+  out.style.display = "block";
+  out.textContent = JSON.stringify(DATA, null, 2);
+});
+
+document.getElementById("copyJsonBtn").addEventListener("click", function() {
+  navigator.clipboard.writeText(JSON.stringify(DATA, null, 2));
+  alert("Updated JSON array copied! Paste it into INITIAL_DATA in your index.html on GitHub.");
+});
+
+document.querySelectorAll(".overlay").forEach(function(ov) {
+  ov.addEventListener("click", function(e) {
+    if (e.target === ov) ov.classList.remove("open");
+  });
+});
+
+renderFolders();
+renderTable();
+</script>
+</body>
+</html>
